@@ -145,3 +145,28 @@ All three load their Razor view through `FilesRender/RenderPartial?id=/views/Mai
 - ขึ้นกับ upload log (หัวข้อถัดไป): รูปที่อัปโหลดก่อนเปิด log จะไม่อยู่ในคลัง
 - thumbnail เสียจะถูกทำให้จาง (onerror fallback); ไม่จำกัด path `/Files/Name` อีกต่อไป
 
+
+
+---
+
+# Batch 8 — ฟีเจอร์ที่ merge เข้า develop 22 ต.ค. – 17 ธ.ค. 2026
+
+## Feature: Upload Log — header กระชับและเลขหน้า (`feature/uploadlog-compact-header`)
+
+**What it does:** ชื่อหน้า, จำนวนรายการ และ pagination ด้านบนอยู่ในแถวเดียว; ค่าเริ่มต้น 8 รายการต่อหน้า; pagination ด้านล่างมีปุ่มเลขหน้า; thumbnail โหลดเป็นรูปย่อ 128px แบบ lazy
+
+### Gotchas
+- ไฟล์ที่ลูกค้าแนบผ่านฟอร์มแจ้งชำระเงิน (`paymentform`) **ไม่ถูกบันทึก** ใน Upload Log แล้ว (เป็นเอกสารของลูกค้า)
+
+---
+
+## Feature: วิดีโอใน Upload Log และคลังรูป (`feature/images-gallery-hide-and-video`, `feature/shopcart-library-imageserver-link`, `feature/uploadlog-attribute-source-system-shopcart`)
+
+**What it does:**
+- Upload Log บันทึกและแสดงไฟล์ MP4 (ไอคอนฟิล์ม คลิกแล้วเปิดในแท็บใหม่)
+- คลังรูปบันทึกเป็นลิงก์ ImageServer จึงได้ resize + watermark เหมือนรูปที่อัปโหลดปกติ
+- รูป attribute สินค้าถูกบันทึกเป็น source `shopcart` (เดิมเป็น upload)
+
+### Gotchas
+- picker ของสินค้า, Image manager และ Images component **ไม่แสดงรูปที่บันทึกในรูปแบบเก่า** (`/Files/Name_Server`) — หน้า Upload Log ยังแสดงครบ
+- picker ของ Content และ Shopcart ยังได้แค่รูปภาพ (ไม่มีวิดีโอ)
