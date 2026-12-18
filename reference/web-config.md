@@ -374,7 +374,7 @@ LINE Notify integration ถูกลบออกจากระบบทั้�
 | Branch | What changed | สิ่งที่ admin อาจสังเกต |
 |---|---|---|
 | `feature/config-publish-clear-redis-all` | Save config ล้าง cache หลัง save สำเร็จ (เดิมล้างก่อน) และ **Publish All Content** ล้าง cache ฝั่ง Boy ด้วย | อาการ "save แล้วยังเห็นค่าเก่า" ลดลง |
-| `feature/lazy-load-autoplay-videos` | วิดีโอ autoplay โหลดเมื่อเลื่อนเข้าใกล้หน้าจอ (เผื่อ 200px) | หน้าที่มีวิดีโอหลายตัวโหลดเร็วขึ้น; วิดีโอที่ไม่ autoplay ไม่เปลี่ยน |
+| `feature/lazy-load-autoplay-videos`, `fix/lazy-video-pause-offscreen` | วิดีโอ autoplay โหลดเมื่อเลื่อนเข้าใกล้หน้าจอ (เผื่อ 200px) และหยุดเล่นเมื่อเลื่อนออกนอกจอ | หน้าที่มีวิดีโอหลายตัวโหลดเร็วขึ้น; วิดีโอที่ไม่ autoplay ไม่เปลี่ยน |
 | `feature/mobile-hide-scrollreveal-effect` | บนมือถือบังคับให้ element ของ ScrollReveal แสดงเสมอ | แก้เว็บที่เห็นแค่พื้นหลังบนมือถือ; effect ไม่ทำงานบนมือถือ (เดสก์ท็อปเหมือนเดิม) |
 | `feature/webconfig-menu-template-select-height` | dropdown "เปิดใช้งานรูปแบบเมนูอื่น" ไม่ตัดข้อความแล้ว | |
 | `feature/iis-log4net-configure-once`, `feature/iis-remove-log4net`, `feature/iis-block-url-string-check` | ลด overhead ต่อ request ของ IIS และเอา log4net ออก | ไม่มี — error การชำระ Omise ที่ล้มเหลวไม่ถูกเขียนลงไฟล์ log แล้ว |

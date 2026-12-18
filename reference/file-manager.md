@@ -170,3 +170,11 @@ All three load their Razor view through `FilesRender/RenderPartial?id=/views/Mai
 ### Gotchas
 - picker ของสินค้า, Image manager และ Images component **ไม่แสดงรูปที่บันทึกในรูปแบบเก่า** (`/Files/Name_Server`) — หน้า Upload Log ยังแสดงครบ
 - picker ของ Content และ Shopcart ยังได้แค่รูปภาพ (ไม่มีวิดีโอ)
+
+---
+
+## Fix: Upload Log บันทึกไฟล์ที่อัปโหลดผ่านระบบหลังบ้านครบแล้ว (`fix/uploadlog-enabled-default-on`)
+
+เดิมบน server จริงไม่มีค่า `UploadLog.Enabled` ใน Web.config ทำให้ไฟล์ที่อัปโหลดผ่านฝั่ง C# ไม่ถูกบันทึกเลย ตอนนี้บันทึกเป็นค่าเริ่มต้น (ปิดได้เฉพาะตั้งเป็น `false`)
+
+- ถ้าลูกค้าถามว่าทำไมไฟล์เก่าไม่มีใน Upload Log — ไฟล์ที่อัปโหลดก่อนการแก้ไขนี้อาจไม่ถูกบันทึกไว้

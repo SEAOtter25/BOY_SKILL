@@ -300,3 +300,15 @@ Left rail = draggable items. Each is dropped into a layout column on the canvas,
 
 ### วิธีเข้าถึง
 - `https://demo110.itopplus.com/?manage=true#!/FormManagement` → ปุ่มคัดลอกในแถวฟอร์ม
+
+---
+
+## Fix: ตรวจรูปแบบอีเมลและเบอร์โทรก่อนส่งฟอร์ม (`fix/customform-tel-email-validation`, `fix/customform-tel-no-length-limit`)
+
+**What changed:** ฟอร์มที่สร้างจาก Form Manager ตรวจค่าก่อนส่ง — เดิมแค่ขึ้นกรอบแดงแต่ยังส่งได้
+- **เบอร์โทร:** พิมพ์/วางได้เฉพาะตัวเลข **ไม่จำกัดจำนวนหลัก**
+- **อีเมล:** ต้องมี `@` และโดเมน
+- รูปแบบไม่ถูกต้อง = ส่งฟอร์มไม่ได้
+
+### Gotchas
+- ฟอร์มเก่าที่เคยบันทึก maxlength / ช่วง 9–10 หลักไว้ ถูกเอาออกให้แล้ว
